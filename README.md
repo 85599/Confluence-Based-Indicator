@@ -1,5 +1,7 @@
 # Confluence-Based Indicator by Khushal Jain
 
+Follow here: https://in.tradingview.com/u/khushaljain023/
+
 <p align="center">
   <img src="original-c93f0d6dab3179cf6ee225220fe3a592.gif" alt="Trading GIF" width="230"/>
 </p>
