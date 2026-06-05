@@ -107,7 +107,7 @@ The strategy works best when used in trending markets (especially after a breako
 
 - 🔗 [TradingView Profile](https://in.tradingview.com/u/khushaljain023/)
 - 📩 Email: KhushalJain023@gmail.com
-- 📸 Instagram: [@callmejainsahab_](https://instagram.com/callmejainsahab_)
+- 📸 Instagram: [@callmejainsahab_](https://instagram.com/khushaljain99827)
 
 ---
 
