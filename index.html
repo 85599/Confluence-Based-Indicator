@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M·Alpha Confluence Indicator — Signal Audit (real numbers)</title>
+<meta name="description" content="Auditable hit-rate and expectancy stats for the M·Alpha Confluence TradingView indicator by Khushal Jain. No accuracy percentage claims — just the numbers and the maths.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2b3444;
+    --txt:#e6edf3; --dim:#8b98a9; --maroon:#b8235c; --green:#3fb950; --red:#f85149;
+    --amber:#d29922; --blue:#58a6ff; --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+  a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+  header{border-bottom:1px solid var(--line);padding:34px 0 26px;margin-bottom:34px}
+  .brand{font-family:var(--mono);font-size:13px;letter-spacing:.22em;color:var(--maroon);text-transform:uppercase}
+  h1{font-size:clamp(28px,4.4vw,44px);line-height:1.14;margin:10px 0 12px;font-weight:750;letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--maroon)}
+  .sub{color:var(--dim);max-width:66ch;font-size:17px}
+  .meta{font-family:var(--mono);font-size:12.5px;color:var(--dim);margin-top:16px}
+  h2{font-size:22px;margin:44px 0 6px;letter-spacing:-.01em}
+  h2 .num{font-family:var(--mono);color:var(--maroon);font-size:15px;margin-right:9px}
+  .why{color:var(--dim);font-size:15px;margin:0 0 18px;max-width:74ch}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .kpi .l{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim)}
+  .kpi .v{font-family:var(--mono);font-size:26px;font-weight:700;margin-top:6px}
+  table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:14px}
+  th,td{padding:11px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  thead th{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:var(--panel2)}
+  .pos{color:var(--green)} .neg{color:var(--red)} .neu{color:var(--amber)}
+  .bar{display:inline-block;height:7px;border-radius:4px;background:var(--maroon);vertical-align:middle}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+  .chip{font-family:var(--mono);font-size:13px;padding:9px 14px;border-radius:999px;
+    border:1px solid var(--line);background:var(--panel);color:var(--dim);cursor:pointer}
+  .chip:hover{border-color:var(--maroon);color:var(--txt)}
+  .chip[aria-pressed=true]{background:var(--maroon);border-color:var(--maroon);color:#fff;font-weight:700}
+  .rule{background:var(--panel2);border-left:3px solid var(--maroon);border-radius:0 8px 8px 0;
+    padding:12px 15px;font-size:14px;color:var(--dim);margin-bottom:16px}
+  .rule b{color:var(--txt)}
+  figure{margin:0 0 26px}
+  figure img{width:100%;border:1px solid var(--line);border-radius:10px;display:block;background:#fff}
+  figcaption{font-family:var(--mono);font-size:12.5px;color:var(--dim);margin-top:8px}
+  ul{padding-left:20px} li{margin:7px 0}
+  .caveat li{color:var(--dim);font-size:14.5px}
+  .price{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .plan{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .plan.best{border-color:var(--maroon);box-shadow:0 0 0 1px var(--maroon) inset}
+  .plan h3{margin:0 0 4px;font-size:17px}
+  .plan .amt{font-family:var(--mono);font-size:34px;font-weight:750;margin:8px 0 2px}
+  .plan .per{color:var(--dim);font-size:13px;font-family:var(--mono)}
+  .plan ul{font-size:14.5px;color:var(--dim)}
+  .tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--maroon);border:1px solid var(--maroon);
+    border-radius:4px;padding:2px 7px;margin-bottom:9px}
+  .disc{background:#1a1408;border:1px solid #4d3b0e;border-radius:12px;padding:18px 20px;
+    font-size:14px;color:#c9b98a;margin-top:30px}
+  .disc b{color:#e8d9a8}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{font-family:var(--mono);font-size:14px;font-weight:700;padding:13px 22px;border-radius:9px;
+    border:1px solid var(--line);color:var(--txt);background:var(--panel)}
+  .btn.p{background:var(--maroon);border-color:var(--maroon);color:#fff}
+  .btn:hover{text-decoration:none;filter:brightness(1.12)}
+  footer{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">M·Alpha &nbsp;ॐ&nbsp; Signal Audit</div>
+  <h1>There is no <em>80% accuracy</em> claim on this page.</h1>
+  <p class="sub">These are the hit-rate numbers the indicator itself prints on the chart, plus the
+  expectancy maths they actually imply. Read it before you buy anything from anyone on the internet,
+  including me.</p>
+  <p class="meta">Author: Khushal Jain · TradingView <a href="https://in.tradingview.com/u/khushaljain023/">@khushaljain023</a>
+  · stats captured 2026-11-26 11:00 IST · source: built-in rolling signal scoreboard</p>
+</header>
+
+<div class="grid">
+  <div class="kpi"><div class="l">Signals measured</div><div class="v">372</div></div>
+  <div class="kpi"><div class="l">Markets</div><div class="v">4</div></div>
+  <div class="kpi"><div class="l">Hit rate at 1R</div><div class="v neu">39&ndash;51%</div></div>
+  <div class="kpi"><div class="l">Edge source</div><div class="v" style="font-size:19px">management</div></div>
+</div>
+
+<h2><span class="num">01</span>What the chart reports</h2>
+<p class="why">Each label is <b>cumulative</b>: "1R &mdash; reached 39%" means 39% of the last 100 signals
+traded at least one risk-unit before the stop. The stop figure is the exact complement (39 + 61 = 100),
+which is what makes these numbers internally consistent and checkable.</p>
+<div class="card" style="padding:6px 14px;overflow-x:auto">
+<table id="hits">
+  <thead><tr>
+    <th>Market / timeframe</th><th>n</th><th>≥1R</th><th>≥2R</th><th>≥3R</th><th>Stop &lt;1R</th><th>1R band</th>
+  </tr></thead>
+  <tbody></tbody>
+</table>
+</div>
+
+<h2><span class="num">02</span>What those numbers actually imply</h2>
+<p class="why">A hit rate tells you nothing until you attach an exit rule to it. Pick a rule &mdash; the
+expectancy recomputes from the table above. This is the part most signal sellers skip.</p>
+<div class="controls" id="rules"></div>
+<div class="rule" id="ruleNote"></div>
+<div class="card" style="padding:6px 14px;overflow-x:auto">
+<table id="ev"><thead><tr><th>Market / timeframe</th><th>Expectancy</th><th>Per 100 trades</th><th>Verdict</th></tr></thead><tbody></tbody></table>
+</div>
+<p class="why" id="pooled" style="font-family:var(--mono);font-size:14px;margin-top:14px"></p>
+
+<div class="card" style="margin-top:26px;border-left:3px solid var(--amber)">
+  <b>The uncomfortable read.</b> Fixed take-profit rules (<i>TP 1R</i>, <i>TP 3R</i>) are
+  <span class="neg">negative</span> on this data. The indicator's edge is not "it tells you where to exit"
+  &mdash; it is that it draws the 1R/2R/3R ladder so a breakeven-trail rule is executable in real time.
+  Under <i>BE at 1R, runner to 3R</i> the pooled expectancy turns
+  <span class="pos">positive</span>. Anyone who tells you a signal tool is profitable without a
+  management rule is selling you something else.
+</div>
+
+<h2><span class="num">03</span>Method &mdash; and where it can mislead you</h2>
+<ul class="caveat">
+  <li><b>Source:</b> the indicator's own rolling scoreboard, visible in every screenshot below. Nothing here is
+  a separate backtest engine, and nothing is cherry-picked from a longer run.</li>
+  <li><b>Sample size:</b> 88&ndash;100 signals per market. At n=100 and p≈0.45 the 95% confidence interval on the
+  1R hit rate is roughly ±10 percentage points. Treat 50% and 45% as the same number.</li>
+  <li><b>Expectancy is modelled, not measured.</b> It is arithmetic on the hit-rate table under a stated exit rule.
+  It assumes a signal that reaches 2R gets you out at +2R, and one that reaches 1R then reverses exits at 0R.
+  Real fills sit between those.</li>
+  <li><b>Costs are not in these figures.</b> MCX and NSE brokerage, STT, exchange and GST charges come straight out
+  of a thin edge. On a 5-minute Nifty trade, costs can consume most of a +0.03R result.</li>
+  <li><b>Regime matters.</b> The four captures sit in a trending window with India VIX ≈ 17.3. Sideways tape
+  degrades the 2R and 3R columns first.</li>
+  <li><b>Slippage and partial fills</b> are ignored. The 3R column is the least reliable one for that reason.</li>
+</ul>
+
+<h2><span class="num">04</span>The four captures</h2>
+<p class="why">Unedited TradingView output, watermark and scoreboard included. Same build, four markets.</p>
+<figure><img src="assets/audit-nifty-5m.jpeg" alt="Nifty 50 5m with entry, stop and 1R/2R/3R ladder">
+  <figcaption>Nifty 50 Index · 5m · NSE · ADX 40.3 / DI+ 26.1 / DI− 6.8 / RSI 75.8 · 88 signals</figcaption></figure>
+<figure><img src="assets/audit-crude-5m.jpeg" alt="Crude Oil Futures 5m MCX with 1R 2R 3R levels">
+  <figcaption>Crude Oil Futures · 5m · MCX · ADX 50.3 / DI+ 24.7 / DI− 12.1 / RSI 59.2 · 96 signals</figcaption></figure>
+<figure><img src="assets/audit-natgas-15m.jpeg" alt="Natural Gas Futures 15m MCX with 1R 2R 3R levels">
+  <figcaption>Natural Gas Futures · 15m · MCX · ADX 38.9 / DI+ 20.8 / DI− 10.5 / RSI 53.7 · 88 signals</figcaption></figure>
+<figure><img src="assets/audit-btc-5m.jpeg" alt="Bitcoin USD 5m crypto with 1R 2R 3R levels">
+  <figcaption>BTC/USD · 5m · CRYPTO · ADX 28.3 / DI+ 22.6 / DI− 15.3 / RSI 55.5 · 100 signals</figcaption></figure>
+
+<h2><span class="num">05</span>What the tool does</h2>
+<div class="card">
+<ul>
+  <li>Marks the <b>Entry</b> line and the <b>Stop</b> line on the closed bar &mdash; no repaint, no lookahead.</li>
+  <li>Draws the <b>1R / 2R / 3R</b> ladder from that risk unit, so the exit plan is on-screen, not in your head.</li>
+  <li>Gates signals on confluence: ADX strength, DI+/DI− agreement, RSI regime and an India-VIX overlay.</li>
+  <li>Keeps a rolling scoreboard of its own hit rates &mdash; the exact figures powering this page.</li>
+  <li>Covers NSE equities and indices, MCX energy, and crypto pairs.</li>
+</ul>
+</div>
+
+<h2><span class="num">06</span>Access</h2>
+<div class="price">
+  <div class="plan">
+    <div class="tag">Annual</div>
+    <h3>Indicator access, no source</h3>
+    <div class="amt">₹15,000</div><div class="per">per year</div>
+    <ul>
+      <li>Invite to the private TradingView indicator</li>
+      <li>All four market profiles</li>
+      <li>Pine source <b>not</b> included</li>
+    </ul>
+  </div>
+  <div class="plan best">
+    <div class="tag">Lifetime · most chosen</div>
+    <h3>Source code + 1-on-1 support</h3>
+    <div class="amt">₹20,000</div><div class="per">one-time</div>
+    <ul>
+      <li>Pine Script source, yours to keep</li>
+      <li>Direct 1-on-1 setup and backup from me</li>
+      <li><b>Exit-management training</b> &mdash; the part section 02 says carries the edge</li>
+    </ul>
+  </div>
+</div>
+
+<div class="cta">
+  <a class="btn p" href="https://wa.me/919982795020?text=Hi%20Khushal%2C%20I%20read%20the%20signal%20audit%20page">WhatsApp me about access</a>
+  <a class="btn" href="https://in.tradingview.com/u/khushaljain023/">TradingView profile</a>
+  <a class="btn" href="https://github.com/85599/Confluence-Based-Indicator">GitHub repo</a>
+</div>
+
+<div class="disc">
+  <b>Disclaimer.</b> This page documents an analytical charting tool. Nothing here is investment advice, a
+  recommendation, or a guarantee of returns, and no part of it is intended to induce anyone to trade.
+  Trading in equities, derivatives, commodities and crypto carries real risk of loss of capital. Past signal
+  statistics describe a measured sample and do not predict future results. Expectancy figures on this page are
+  modelled arithmetic on those statistics, not audited performance. I am not a SEBI-registered investment
+  adviser and do not claim to be. Trade your own book, at your own risk.
+</div>
+
+<footer>M·Alpha ॐ · Khushal Jain · stats captured 2026-11-26 · this page is generated from the scoreboard visible in the screenshots above</footer>
+</div>
+
+<script>
+const S=[
+ {m:'Nifty 50 Index · 5m · NSE',   n:88, p1:.45,p2:.32,p3:.17},
+ {m:'Crude Oil Futures · 5m · MCX',n:96, p1:.50,p2:.25,p3:.11},
+ {m:'Natural Gas Futures · 15m · MCX',n:88,p1:.51,p2:.27,p3:.14},
+ {m:'BTC/USD · 5m · CRYPTO',       n:100,p1:.39,p2:.24,p3:.16},
+];
+const R=[
+ {k:'TP 1R / SL 1R',   d:'Naive scalper: take the first target, no management. <b>EV = 2·P(≥1R) − 1</b>', f:r=>2*r.p1-1},
+ {k:'TP 3R / SL 1R',   d:'Hold the full runner, everything else stops out. <b>EV = 3·P(≥3R) − P(stop)</b>', f:r=>3*r.p3-(1-r.p1)},
+ {k:'BE@1R, runner 3R',d:'Move stop to breakeven at +1R, let 2R and 3R run. <b>EV = −P(stop) + 2·P(≥2R) + P(≥3R)</b>', f:r=>-(1-r.p1)+2*r.p2+r.p3},
+ {k:'BE@1R + lock 1R', d:'Breakeven at +1R, bank 1R at +2R, runner only to 3R. <b>EV = −P(stop) + P(≥2R) − P(≥3R) + 3·P(≥3R)</b>', f:r=>-(1-r.p1)+(r.p2-r.p3)+3*r.p3},
+];
+let sel=2;
+const $=q=>document.querySelector(q);
+const $$=q=>[...document.querySelectorAll(q)];
+const r1=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(2)+'R';
+const cls=x=>x>0.05?'pos':x<-0.05?'neg':'neu';
+
+$('#hits tbody').innerHTML=S.map(r=>`<tr>
+  <td>${r.m}</td><td>${r.n}</td>
+  <td>${(r.p1*100).toFixed(0)}%</td><td>${(r.p2*100).toFixed(0)}%</td><td>${(r.p3*100).toFixed(0)}%</td>
+  <td class="neg">${((1-r.p1)*100).toFixed(0)}%</td>
+  <td style="text-align:left"><span class="bar" style="width:${r.p1*130}px"></span></td></tr>`).join('');
+
+$('#rules').innerHTML=R.map((x,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===sel}">${x.k}</button>`).join('');
+$('#rules').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sel=+b.dataset.i;draw();});
+
+function draw(){
+  $$('.chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===sel));
+  const rule=R[sel];
+  $('#ruleNote').innerHTML=`<b>${rule.k}</b> — ${rule.d}`;
+  $('#ev tbody').innerHTML=S.map(r=>{
+    const e=rule.f(r), rs=e*r.n;
+    return `<tr><td>${r.m}</td>
+      <td class="${cls(e)}">${r1(e)}</td>
+      <td class="${cls(rs)}">${rs>=0?'+':'−'}${Math.abs(rs).toFixed(0)}R</td>
+      <td class="${cls(e)}" style="font-size:12px">${e>0.05?'edge':e<-0.05?'bleeds':'flat'}</td></tr>`;
+  }).join('');
+  const N=S.reduce((s,r)=>s+r.n,0);
+  const pooled=S.reduce((s,r)=>s+rule.f(r)*r.n,0)/N;
+  $('#pooled').innerHTML=`Pooled across all ${N} signals: <b class="${cls(pooled)}">${r1(pooled)}</b> per trade,
+    before costs. 1R = whatever you risk per trade, so the currency figure is yours to set.`;
+}
+draw();
+</script>
+</body>
+</html>

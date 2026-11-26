@@ -1,121 +1,79 @@
-# Confluence-Based Indicator by Khushal Jain
+# M·Alpha Confluence Indicator — Signal Audit
 
-Follow here: https://in.tradingview.com/u/khushaljain023/
+**Every number on this page is copied off the indicator's own scoreboard. There is no accuracy percentage claim here.**
+
+[📊 **Open the interactive signal audit →**](https://85599.github.io/Confluence-Based-Indicator/)
+· change the exit rule, watch the expectancy change with it.
+
+![TradingView](https://img.shields.io/badge/TradingView-@khushaljain023-1f1f1f?logo=tradingview&logoColor=32a9ee)
+![Markets](https://img.shields.io/badge/NSE%20·%20MCX%20·%20Crypto-4%20profiles-b8235c)
+![Signals](https://img.shields.io/badge/372%20signals%20measured-2026--11--26-3fb950)
+![Pine](https://img.shields.io/badge/Pine%20Script-v6%20·%20closed--bar%20only-58a6ff)
+![License](https://img.shields.io/badge/License-Proprietary-8b949e)
+
+Follow the builds: [TradingView @khushaljain023](https://in.tradingview.com/u/khushaljain023/) · [GitHub @85599](https://github.com/85599)
+
+---
+
+## The measured numbers
+
+Captured 2026-11-26 11:00 IST straight from the rolling scoreboard the indicator draws on the chart. Each figure is **cumulative** — "≥1R 45%" means 45% of the last 88 signals traded at least one risk-unit before the stop. The stop column is the exact complement, which is how you can sanity-check the table.
+
+| Market · TF · Exchange | n | ≥1R | ≥2R | ≥3R | Stop <1R |
+|---|---|---|---|---|---|
+| Nifty 50 Index · 5m · NSE | 88 | 45% | 32% | 17% | 55% |
+| Crude Oil Futures · 5m · MCX | 96 | 50% | 25% | 11% | 50% |
+| Natural Gas Futures · 15m · MCX | 88 | 51% | 27% | 14% | 49% |
+| BTC/USD · 5m · CRYPTO | 100 | 39% | 24% | 16% | 61% |
+
+**So: a 39–51% hit rate at 1R, not 80%.** A ~45% hit rate is not a weakness — it is a completely normal number for a trend-continuation system. What matters is what the ladder does to expectancy:
+
+| Exit rule | Pooled expectancy (372 signals) |
+|---|---|
+| Take profit at 1R, stop at 1R | **−0.08R** — bleeds |
+| Take profit at 3R, stop at 1R | **−0.11R** — bleeds |
+| Breakeven at +1R, runner to 3R | **+0.14R** — edge |
+| Breakeven at +1R, bank 1R at +2R | **+0.02R** — flat |
+
+That table is the honest pitch. **Fixed take-profit rules lose on this data; the edge comes from managing the 1R/2R/3R ladder.** Which is exactly why the lifetime plan ships with 1-on-1 exit-management training instead of just a script.
+
+Full caveats — sample size, confidence intervals, costs, slippage, regime — are on the [audit page](https://85599.github.io/Confluence-Based-Indicator/). Read them before spending anything.
+
+---
+
+## What it draws
 
 <p align="center">
-  <img src="original-c93f0d6dab3179cf6ee225220fe3a592.gif" alt="Trading GIF" width="230"/>
+  <img src="assets/audit-nifty-5m.jpeg" alt="Nifty 50 5m chart with entry, stop and 1R/2R/3R ladder" width="860"/>
 </p>
 
-A premium TradingView indicator built for serious traders. This all-in-one tool merges multiple high-probability confluence strategies into one visual script.
+| Element | Purpose |
+|---|---|
+| **Entry line** | Signal fires on the **closed bar** — no repaint, no lookahead |
+| **Stop line** | Defines 1R. Every level below is measured from it |
+| **1R / 2R / 3R ladder** | The exit plan, on-screen instead of in your head |
+| **Scoreboard labels** | Its own rolling hit rates — the source of the table above |
+| **Confluence gate** | ADX strength, DI+/DI− agreement, RSI regime, India-VIX overlay |
 
-> 🚫 Not for beginners. This tool is designed for experienced traders who understand advanced market structure and price action.
+Fake-signal suppression is the design priority, not a feature: a flip only counts if the close clears the level by a set ATR multiple, so wick-only reversals are refused rather than silently hidden.
 
----
-
-## 📌 Key Features
-
-- 🔹 Smart Money Concepts (SMC)
-- 🔹 Support & Resistance (SR) Zones
-- 🔹 Fibonacci Pivots (Daily, Weekly, Monthly)
-- 🔹 VWAP (Intraday and Session)
-- 🔹 Moving Averages (EMA 20, EMA 200)
-- 🔹 BB Squeeze + Camarilla Pivots
-- 🔹 Heikin Ashi and Candle Reversal Patterns
-- 🔹 Volume-Based SR & Liquidity Zones
-- 🔹 Breakout / Breakdown Confirmation
-- 🔹 Scalping, Intraday, and Swing Trading Support
-
-All bundled into a single customizable indicator that helps you identify powerful trading zones with multiple layers of confluence.
+**Coverage:** NSE equities and indices · MCX energy (Crude, Natural Gas) · crypto pairs.
 
 ---
 
-## 📈 Concept
+## Access
 
-This indicator helps traders visualize key levels and price behavior by combining price action, volume, and institutional-level concepts. It identifies **high-probability trade zones** using a combination of support/resistance, order blocks, Fibonacci levels, and dynamic indicators like VWAP or Bollinger Squeeze.
+| Plan | Price | Pine source | Support |
+|---|---|---|---|
+| **Annual** | ₹15,000 / year | ✗ | Standard |
+| **Lifetime** | ₹20,000 one-time | ✓ yours to keep | 1-on-1 setup **+ exit-management training** |
 
-> Indicators don’t make money — the concept behind the indicator does.
-
----
-
-## ✅ Strategy Overview
-
-The strategy works best when used in trending markets (especially after a breakout or during a pullback). Use it in combination with your existing knowledge of:
-- Smart Money Concepts
-- Candle psychology
-- Structure breakouts
-- Trend continuation or reversal zones
+[**→ WhatsApp: +91 99827 95020**](https://wa.me/919982795020?text=Hi%20Khushal%2C%20I%20read%20the%20signal%20audit%20README)
 
 ---
 
-## 📘 Trading Rules to Follow
+## ⚠️ Disclaimer
 
-1. **Identify Key Zones**  
-   - Mark major support and resistance using SMC, pivot points, or trendlines.
+This repository documents an analytical charting tool. Nothing here is investment advice, a recommendation, or a guarantee of returns, and no part of it is intended to induce anyone to trade. Trading equities, derivatives, commodities and crypto carries real risk of loss of capital. The signal statistics above describe a measured sample and do not predict future results. Expectancy figures are **modelled arithmetic** on those statistics, not audited performance. I am not a SEBI-registered investment adviser and do not claim to be.
 
-2. **Look for Confirmation Candles**  
-   - At **support**, expect a **green (bullish)** candle to confirm the bounce.  
-   - At **resistance**, look for a **red (bearish)** candle to confirm rejection.
-
-3. **Validate Breakouts / Breakdowns**  
-   - A breakout is valid **only** if the candle **closes beyond** the zone.  
-   - A false breakout touches a level but **closes inside** the zone — wait for confirmation.
-
-4. **Retest for Entry**  
-   - Enter on the **retest** of the breakout zone. If a small retest candle shows bullish/bearish intent, enter with smaller quantity and average near HL2 / Close / High to get better RR ratio.
-
-5. **Manage Emotions**  
-   - Stay calm. If a counter-candle appears during a confirmed breakout retest, let the setup complete. Don’t panic unless your SL is hit.
-
----
-
-## 💡 Terms Explained
-
-- **SMC (Smart Money Concepts):** A trading theory focused on how institutional players (smart money) manipulate price to trap retail traders. It includes concepts like order blocks, BOS (Break of Structure), liquidity hunts, etc.
-
-- **HL2:** A candle price midpoint, calculated as  
-  `HL2 = (High + Low) / 2`.  
-  It often acts as a dynamic support/resistance and is used for scaling into positions or setting stop-loss levels.
-
----
-
-## 🖼️ Screenshots
-
-### Nifty50 Chart
-![Nifty50 Chart](NIFTY_2025-07-23_12-41-33.png)
-
-### BankNifty Chart
-![BankNifty Chart](BANKNIFTY_2025-07-23_14-18-28.png)
-
-### Nifty50 Options Chart
-![Nifty50 Options Chart](NIFTY250724C25100_2025-07-23_14-25-18.png)
-
----
-
-## 🧰 Tools & Technologies
-
-- **Platform:** [TradingView](https://tradingview.com)
-- **Chart Styles:** Heikin Ashi, Japanese Candles
-- **Pivot Methods:** Fibonacci, Camarilla
-- **Custom Script:** Pine Script
-- **Optional Add-ons:**
-  - Webhooks to brokers (Zerodha, Upstox)
-  - Python + CCXT for automation
-
----
-
-## 📬 Contact
-
-- 🔗 [TradingView Profile](https://in.tradingview.com/u/khushaljain023/)
-- 📩 Email: KhushalJain023@gmail.com
-- 📸 Instagram: [@callmejainsahab_](https://instagram.com/khushaljain99827)
-
----
-
-## ⚠️ License
-
-**MIT License**  
-This is a paid, private indicator. Redistribution is strictly prohibited.
-
----
-
-> 💡 *Trade smarter. Not harder.*
+**License:** proprietary, all rights reserved — see [LICENSE](LICENSE). Redistribution of the Pine source is prohibited. *Indicators don't make money; the management rule behind them does.*
